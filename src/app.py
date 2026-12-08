@@ -1,4 +1,4 @@
-# '/api/v1/details'
+# '/api/v1/info'
 # '/api/v1/healths'
 
 from flask import Flask, jsonify
@@ -7,12 +7,13 @@ import socket
 
 app = Flask(__name__)
 
-@app.route("/api/v1/details")
+@app.route("/api/v1/info")
 def details():
     return jsonify({
         'time': datetime.datetime.now(),
         'hostname': socket.gethostname(),
-        'message': 'You are doing great, Human!'
+        'message': 'You are doing great, Human!',
+        'deployed_on': 'k8s'
     })
 
 @app.route('/api/v1/healths')
