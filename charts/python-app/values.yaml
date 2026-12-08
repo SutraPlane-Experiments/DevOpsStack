@@ -1,26 +1,21 @@
 replicaCount: 1
-
 image:
   repository: sutraplane/python-app
   pullPolicy: IfNotPresent
-  tag: v2
+  tag: '269722'
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
-
 serviceAccount:
   create: false
   automount: true
   annotations: {}
   name: ""
-
 podSecurityContext: {}
 securityContext: {}
-
 service:
   type: ClusterIP
   port: 5000
-
 ingress:
   enabled: true
   className: nginx
@@ -30,12 +25,10 @@ ingress:
         - path: /
           pathType: Prefix
   tls: []
-  
-resources: 
- requests:
-  cpu: 50m
-  memory: 50M
-
+resources:
+  requests:
+    cpu: 50m
+    memory: 50M
 livenessProbe:
   httpGet:
     path: /api/v1/healths
@@ -44,14 +37,11 @@ readinessProbe:
   httpGet:
     path: /api/v1/healths
     port: http
-
-
 autoscaling:
   enabled: false
   minReplicas: 1
   maxReplicas: 100
   targetCPUUtilizationPercentage: 80
-
 volumes: []
 volumeMounts: []
 nodeSelector: {}
