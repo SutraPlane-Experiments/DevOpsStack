@@ -1,2 +1,2 @@
 # DevOpsStack
-A full DevOps stack practice
+A DevOps full stack practice project.
