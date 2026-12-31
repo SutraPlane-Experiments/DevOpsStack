@@ -5,7 +5,7 @@ metadata:
   description: A demo python app.
   annotations:
     github.com/project-slug: SutraPlane-Experiments/DevOpsStack
-    backstage.io/techdocs-ref: dir: .
+    backstage.io/techdocs-ref: dir:.                             
 spec:
   type: service
   owner: development
